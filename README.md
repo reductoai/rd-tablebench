@@ -21,7 +21,7 @@ The benchmark includes invocation and parsing code for the following document AI
 
 | Provider | Description |
 |---|---|
-| [Reducto](https://reducto.ai) | Hybrid document parsing API with OCR and layout analysis |
+| [Reducto](https://reducto.ai/parse) | Agentic document parsing API with OCR and layout analysis ([docs](https://docs.reducto.ai)) |
 | [Azure Document Intelligence](https://azure.microsoft.com/en-us/products/ai-services/ai-document-intelligence) | Microsoft's prebuilt layout model for document analysis |
 | [AWS Textract](https://aws.amazon.com/textract/) | Amazon's ML-based document text and table extraction |
 | [GPT-4o](https://openai.com/index/hello-gpt-4o/) | OpenAI's multimodal model with vision-based table extraction |
@@ -170,7 +170,12 @@ Contributions are welcome — whether adding support for new providers, improvin
 
 ## About Reducto
 
-[Reducto](https://reducto.ai) builds document parsing infrastructure for enterprises. RD-TableBench is part of our commitment to transparent, reproducible evaluation in the document AI space.
+[Reducto](https://reducto.ai) is the agentic document platform for AI teams — offering [Parse](https://reducto.ai/parse), [Extract](https://reducto.ai/extract), [Split](https://reducto.ai/split), and [Edit](https://reducto.ai/edit) for complex enterprise documents. RD-TableBench is part of our commitment to transparent, reproducible evaluation in document AI.
+
+- [Reducto Parse](https://reducto.ai/parse) — High-accuracy document and table parsing
+- [API Documentation](https://docs.reducto.ai) — API reference and quickstart guides
+- [Reducto Studio](https://studio.reducto.ai) — Interactive playground and API keys
+- [Python SDK](https://github.com/reductoai/reducto-python-sdk) — Official Python client
 
 ## Citation
 

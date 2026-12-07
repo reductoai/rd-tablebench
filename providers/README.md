@@ -5,7 +5,7 @@ This directory contains the invocation scripts used to run each provider through
 ## Reducto
 
 **File:** `reducto.py`
-**API:** [Reducto Document Parsing API](https://reducto.ai)
+**API:** [Reducto Parse API](https://reducto.ai/parse) ([docs](https://docs.reducto.ai))
 **Concurrency:** Async with 10 concurrent uploads and 10 concurrent parse jobs
 **Auth:** `REDUCTO_API_KEY` environment variable
 
@@ -20,7 +20,7 @@ python providers/reducto.py
 
 **Dependencies:** `aiohttp`, `tqdm`
 
-To get a Reducto API key, sign up at [reducto.ai](https://reducto.ai).
+To get a Reducto API key, sign up at [studio.reducto.ai](https://studio.reducto.ai) or visit [reducto.ai](https://reducto.ai).
 
 ## Baseline Providers
 

@@ -118,7 +118,9 @@ def needleman_wunsch(
 
 
 def table_similarity(
-    ground_truth: npt.NDArray[np.str_], prediction: npt.NDArray[np.str_]
+    ground_truth: npt.NDArray[np.str_],
+    prediction: npt.NDArray[np.str_],
+    preserve_signs: bool = False,
 ) -> float:
     """
     Compute the similarity between two tables represented as ndarrays of strings,
@@ -126,25 +128,40 @@ def table_similarity(
 
     Parameters:
     ground_truth, prediction: ndarrays of strings representing the tables
+    preserve_signs: if True, keep minus signs (and normalize Unicode dashes to '-')
+                    so financial sign flips (e.g. -125 vs 125) are penalized instead of ignored.
+                    Defaults to False for backward compatibility with published scores.
 
     Returns:
     similarity: similarity score between 0 and 1
     """
+    if ground_truth.size == 0 or prediction.size == 0:
+        return 0.0
 
-    # Remove newlines and normalize whitespace in cells
+    # Remove newlines and normalize whitespace and dashes in cells
     def normalize_cell(cell: str) -> str:
-        return "".join(cell.replace("\n", " ").replace("-", "").split()).replace(
-            " ", ""
+        text = (
+            str(cell)
+            .replace("\n", " ")
+            .replace("\u2013", "-")
+            .replace("\u2014", "-")
+            .replace("\u2212", "-")
         )
+        if not preserve_signs:
+            text = text.replace("-", "")
+        return "".join(text.split())
 
     # Apply normalization to both ground truth and prediction arrays
-    vectorized_normalize = np.vectorize(normalize_cell)
+    vectorized_normalize = np.vectorize(normalize_cell, otypes=[str])
     ground_truth = vectorized_normalize(ground_truth)
     prediction = vectorized_normalize(prediction)
 
     # Convert to lists of lists for easier manipulation
     gt_rows = [list(row) for row in ground_truth]
     pred_rows = [list(row) for row in prediction]
+
+    if not gt_rows or not pred_rows or not gt_rows[0] or not pred_rows[0]:
+        return 0.0
 
     # Precompute the column alignment scores between all pairs of rows
     m = len(gt_rows)
